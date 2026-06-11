@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepMine Shop</title>
+<style>
+body{
+    font-family:tahoma;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+.card{
+    background:#222;
+    width:300px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:10px;
+}
+input,select,button{
+    width:90%;
+    padding:10px;
+    margin:5px;
+}
+button{
+    background:green;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+<body>
+
+<h1>DeepMine Shop</h1>
+
+<div class="card">
+<h2>خرید رنک</h2>
+
+<input id="mcname" placeholder="آیدی ماینکرفت">
+
+<select id="rank">
+<option>VIP</option>
+<option>MVP</option>
+<option>LEGEND</option>
+</select>
+
+<button onclick="buyRank()">ثبت سفارش</button>
+</div>
+
+<div class="card">
+<h2>سفارش ها</h2>
+<div id="orders"></div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function buyRank(){
+    let mcname = document.getElementById("mcname").value;
+    let rank = document.getElementById("rank").value;
+
+    if(mcname===""){
+        alert("آیدی ماینکرفت را وارد کنید");
+        return;
+    }
+
+    orders.push({
+        player:mcname,
+        rank:rank,
+        status:"در انتظار"
+    });
+
+    localStorage.setItem("orders",JSON.stringify(orders));
+
+    showOrders();
+    alert("سفارش ثبت شد");
+}
+
+function showOrders(){
+    let html="";
+    orders.forEach(o=>{
+        html += `<p>${o.player} | ${o.rank} | ${o.status}</p>`;
+    });
+    document.getElementById("orders").innerHTML=html;
+}
+
+showOrders();
+</script>
+
+</body>
+</html>
